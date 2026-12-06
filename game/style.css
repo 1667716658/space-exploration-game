@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#050914;color:#eaf2ff;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.panel{position:fixed;z-index:5;background:rgba(8,15,34,.78);border:1px solid rgba(125,190,255,.35);
+  border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#topbar{top:12px;left:12px;right:12px;display:flex;align-items:center;gap:22px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.22em;font-size:19px;color:#ffe9a8;white-space:nowrap}
+.brand-mark{color:#6ee7ff}
+.meters{display:flex;gap:16px;flex:1;min-width:340px}
+.meter{display:flex;align-items:center;gap:7px;flex:1}
+.meter label{font-size:11px;letter-spacing:.16em;color:#9fc3ee}
+.meter b{font-size:16px;min-width:34px}
+.bar{flex:1;height:12px;border:1px solid rgba(160,210,255,.5);border-radius:7px;overflow:hidden;background:#0a1226}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb347,#ffe9a8);transition:width .15s}
+.bar.hull i{background:linear-gradient(90deg,#ff7a7a,#ffc4a3)}
+.bar.scan i{background:linear-gradient(90deg,#3fd2ff,#9ff3ff)}
+.resources{display:flex;gap:16px;font-size:15px;color:#cfe4ff;white-space:nowrap}
+.resources b{color:#fff;font-size:17px}
+#mission{left:12px;top:86px;width:252px;padding:13px 15px}
+#mission h2,#log-panel h2{margin:0 0 7px;font-size:12px;letter-spacing:.24em;color:#8fd8ff}
+#objective{margin:0;font-size:16px;line-height:1.35}
+.progress{height:9px;background:#0a1226;border:1px solid rgba(160,210,255,.45);border-radius:6px;margin:10px 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#59f2c8,#ffe9a8)}
+.nearest{margin:4px 0;color:#ffe9a8;font-size:14px}
+.clock{margin:2px 0 0;color:#9fc3ee;font-size:13px}
+#log-panel{right:12px;top:86px;width:292px;max-height:52vh;padding:13px 15px;overflow:hidden}
+#log{margin:0;padding-left:19px;font-size:14px;line-height:1.45;color:#d9e9ff}
+#log li{margin:0 0 7px}
+#log li b{color:#ffe9a8}
+#controls{left:50%;transform:translateX(-50%);bottom:12px;padding:9px 15px;display:flex;gap:15px;
+  font-size:13px;color:#bcd6f7;white-space:nowrap;max-width:97vw;overflow:hidden}
+kbd{background:#16294d;border:1px solid #3d639b;border-bottom-width:3px;border-radius:5px;padding:1px 6px;color:#fff;font-family:inherit}
+.touch-btns{display:none;gap:8px}
+.touch-btns button,#start-btn{background:linear-gradient(180deg,#ffd97a,#ffae4d);border:0;border-radius:10px;
+  color:#2a1802;font-weight:800;cursor:pointer;padding:8px 14px;font-size:15px}
+#prompt{position:fixed;z-index:6;left:50%;bottom:74px;transform:translateX(-50%);background:rgba(8,20,44,.92);
+  border:1px solid #ffe9a8;color:#fff;border-radius:999px;padding:10px 20px;font-size:17px;font-weight:700}
+#toast{position:fixed;z-index:6;left:50%;top:86px;transform:translateX(-50%);background:rgba(46,24,4,.92);
+  border:1px solid #ffb347;color:#ffe9c9;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:700}
+.hidden{display:none!important}
+.card{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);
+  background:linear-gradient(165deg,rgba(13,26,58,.96),rgba(30,18,54,.96));border:1px solid rgba(140,210,255,.55);
+  border-radius:22px;padding:30px 36px;box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:left}
+.card h1{margin:4px 0 12px;font-size:64px;line-height:.95;letter-spacing:.08em;color:#fff;
+  text-shadow:0 0 26px rgba(110,231,255,.65)}
+.card h2{margin:4px 0 10px;font-size:34px;color:#ffe9a8}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.26em;color:#8fd8ff;font-weight:700}
+.lede{font-size:17px;line-height:1.5;color:#d9e9ff}
+.rules{font-size:15px;line-height:1.55;color:#cfe4ff;padding-left:19px}
+.hint{color:#9fc3ee;font-size:13px}
+#start-btn{font-size:18px;padding:13px 24px;margin-top:8px}
+#survey-choices{display:grid;gap:10px;margin:16px 0}
+.choice{text-align:left;background:rgba(20,42,84,.9);color:#eaf2ff;border:1px solid rgba(140,210,255,.5);
+  border-radius:13px;padding:13px 16px;font-size:16px;cursor:pointer}
+.choice:hover{border-color:#ffe9a8;background:rgba(38,62,112,.95)}
+.choice b{color:#ffe9a8}
+@media (max-width:900px){
+  #log-panel{display:none}
+  #mission{width:210px;top:118px}
+  #controls span:not(.touch-btns){display:none}
+  .touch-btns{display:flex}
+  .card h1{font-size:44px}
+  .resources{font-size:13px;gap:10px}
+}

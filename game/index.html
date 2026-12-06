@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Drift — Chart of the Nine Suns</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lumen Drift space exploration game"></canvas>
+
+<header id="topbar" class="panel">
+  <div class="brand"><span class="brand-mark">◈</span> LUMEN DRIFT</div>
+  <div class="meters">
+    <div class="meter"><label>FUEL</label><div class="bar"><i id="fuel-bar"></i></div><b id="fuel-num">100</b></div>
+    <div class="meter"><label>HULL</label><div class="bar hull"><i id="hull-bar"></i></div><b id="hull-num">100</b></div>
+    <div class="meter"><label>SCAN</label><div class="bar scan"><i id="scan-bar"></i></div><b id="scan-num">100</b></div>
+  </div>
+  <div class="resources">
+    <span>◆ Samples <b id="samples">0</b></span>
+    <span>◎ Credits <b id="credits">0</b></span>
+    <span>✦ Charted <b id="charted">0/9</b></span>
+    <span>Score <b id="score">0</b></span>
+  </div>
+</header>
+
+<aside id="mission" class="panel">
+  <h2>EXPEDITION</h2>
+  <p id="objective">Chart 6 of the Nine Suns, then dock at Hearth Beacon.</p>
+  <div class="progress"><i id="mission-bar"></i></div>
+  <p id="nearest" class="nearest">Nearest signal: —</p>
+  <p id="clock" class="clock">Sol 1 · 00:00</p>
+</aside>
+
+<aside id="log-panel" class="panel">
+  <h2>DISCOVERY LOG</h2>
+  <ol id="log"></ol>
+</aside>
+
+<footer id="controls" class="panel">
+  <span><kbd>W A S D</kbd> thrust</span><span><kbd>Click</kbd> set course</span>
+  <span><kbd>Space</kbd> scan</span><span><kbd>E</kbd> survey / dock</span>
+  <span><kbd>Shift</kbd> boost</span><span><kbd>Wheel</kbd> zoom</span>
+  <span><kbd>P</kbd> pause</span><span><kbd>R</kbd> restart</span><span><kbd>M</kbd> sound</span>
+  <span class="touch-btns">
+    <button id="btn-scan" type="button">Scan</button>
+    <button id="btn-survey" type="button">Survey</button>
+    <button id="btn-pause" type="button">Pause</button>
+  </span>
+</footer>
+
+<div id="prompt" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<section id="survey-card" class="card hidden" aria-live="polite">
+  <p class="eyebrow">SURVEY COMPLETE</p>
+  <h2 id="survey-title">Unknown world</h2>
+  <p id="survey-text"></p>
+  <div id="survey-choices"></div>
+  <p class="hint">Press 1, 2 or 3 — every choice closes the other two.</p>
+</section>
+
+<section id="overlay" class="card">
+  <p class="eyebrow">A CHARTING EXPEDITION BEYOND THE LANTERN REACH</p>
+  <h1>LUMEN<br>DRIFT</h1>
+  <p class="lede">Pilot the survey skiff <i>Paper Lantern</i> across a hand-drawn sea of nine
+  uncharted suns. Spend fuel wisely, scan for signals, choose what each world gives you —
+  and bring the chart home.</p>
+  <ul class="rules">
+    <li><b>Goal</b> — chart 6 worlds, then dock at Hearth Beacon.</li>
+    <li><b>Risk</b> — thrust burns fuel; asteroids and solar flares break the hull.</li>
+    <li><b>Choice</b> — each survey offers samples, fuel or repairs. Pick one.</li>
+  </ul>
+  <button id="start-btn" type="button">Begin the expedition</button>
+  <p class="hint">WASD / arrows to fly · click to set a course · Space to scan · E to survey</p>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
